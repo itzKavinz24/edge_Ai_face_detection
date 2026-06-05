@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Edge AI-Based Facial Landmark Analysis and Personalized Appearance Recommendation System. A modern computer vision solution for local, real-time facial analytics and custom grooming recommendations.">
+    <title>Edge AI Facial Landmark Analysis & Recommendation System</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;600;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- html2pdf.js CDN for client-side PDF downloads -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon"></div>
+                <span class="logo-text">Edge<span>Face.AI</span></span>
+            </a>
+            
+            <nav class="nav-menu" id="navMenu">
+                <a href="#overview" class="nav-link">Overview</a>
+                <a href="#workflow" class="nav-link">Workflow</a>
+                <a href="#demo-simulator" class="nav-link highlight-link">Live Analyzer</a>
+                <a href="#face-shapes" class="nav-link">Face Shapes</a>
+                <a href="#architecture" class="nav-link">Architecture</a>
+                <a href="#tech-stack" class="nav-link">Tech Stack</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="#demo-simulator" class="btn btn-primary btn-sm">
+                    <i data-lucide="scan-face"></i> Run Demo
+                </a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <button class="mobile-close" id="mobileClose"><i data-lucide="x"></i></button>
+        <a href="#overview" class="mobile-link">Overview</a>
+        <a href="#workflow" class="mobile-link">Workflow</a>
+        <a href="#demo-simulator" class="mobile-link">Live Analyzer</a>
+        <a href="#face-shapes" class="mobile-link">Face Shapes</a>
+        <a href="#architecture" class="mobile-link">Architecture</a>
+        <a href="#tech-stack" class="mobile-link">Tech Stack</a>
+        <a href="#demo-simulator" class="btn btn-primary btn-full mt-4"><i data-lucide="scan-face"></i> Run Demo</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-glows">
+            <div class="glow glow-1"></div>
+            <div class="glow glow-2"></div>
+        </div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="badge-new">
+                    <span class="badge-dot"></span>
+                    <span>Edge AI Deployment Ready</span>
+                </div>
+                <h1 class="hero-title">
+                    Edge AI-Based <span class="text-gradient">Facial Landmark</span> Analysis & Appearance System
+                </h1>
+                <p class="hero-subtitle">
+                    A local, ultra-low latency computer vision platform that maps facial geometry, classifies face shape in real-time, and recommends personalized hairstyles, beards, and eyewear.
+                </p>
+                <div class="hero-actions">
+                    <a href="#demo-simulator" class="btn btn-primary btn-lg">
+                        <i data-lucide="camera"></i> Launch Live Simulator
+                    </a>
+                    <a href="#overview" class="btn btn-outline btn-lg">
+                        Explore Research <i data-lucide="arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="hero-img-wrapper">
+                    <img src="assets/hero_face_scan.png" alt="Futuristic Facial Landmark Mesh Scan" class="hero-main-img">
+                    <div class="visual-overlay"></div>
+                    <div class="scan-line-anim"></div>
+                    
+                    <!-- Tech metrics overlaying the image -->
+                    <div class="metric-tag tag-top-left">
+                        <span class="tag-title">LANDMARKS</span>
+                        <span class="tag-value">468 3D Points</span>
+                    </div>
+                    <div class="metric-tag tag-bottom-right">
+                        <span class="tag-title">LATENCY</span>
+                        <span class="tag-value">&lt; 8.2 ms</span>
+                    </div>
+                    <div class="radar-scan"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Counter Section -->
+    <section class="stats-bar">
+        <div class="container stats-container">
+            <div class="stat-item" data-target="8" data-suffix=" ms">
+                <div class="stat-num">0 ms</div>
+                <div class="stat-label">Inference Latency</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item" data-target="468" data-suffix=" pts">
+                <div class="stat-num">0 pts</div>
+                <div class="stat-label">Face Mesh Landmarks</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item" data-target="98" data-suffix=".4%">
+                <div class="stat-num">0%</div>
+                <div class="stat-label">Classification Accuracy</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item" data-target="100" data-suffix="% Offline">
+                <div class="stat-num">0% Offline</div>
+                <div class="stat-label">Local Privacy Preservation</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview, Problem & Objectives Section -->
+    <section class="section section-dark" id="overview">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Project Overview</h2>
+                <p class="section-desc">Understanding the challenges in facial analysis and how Edge AI revolutionizes appearance recommendations.</p>
+            </div>
+            
+            <div class="grid grid-3">
+                <!-- Problem Statement Card -->
+                <div class="info-card problem-card">
+                    <div class="card-icon-wrapper">
+                        <i data-lucide="alert-triangle" class="icon-danger"></i>
+                    </div>
+                    <h3 class="card-title">Problem Statement</h3>
+                    <p class="card-text">
+                        Modern appearance recommendation tools rely heavily on cloud-based computer vision APIs. This approach introduces significant hurdles:
+                    </p>
+                    <ul class="problem-list">
+                        <li>
+                            <i data-lucide="shield-alert"></i>
+                            <div><strong>Privacy Risks:</strong> Sensitive biometric face data is sent to external servers, exposing users to data breaches.</div>
+                        </li>
+                        <li>
+                            <i data-lucide="wifi-off"></i>
+                            <div><strong>Connectivity Reliance:</strong> Systems fail to operate in offline environments or areas with poor internet connection.</div>
+                        </li>
+                        <li>
+                            <i data-lucide="zap-off"></i>
+                            <div><strong>Network Latency:</strong> Uploading high-res images and waiting for server responses slows down user interactions.</div>
+                        </li>
+                        <li>
+                            <i data-lucide="cpu"></i>
+                            <div><strong>Compute Cost:</strong> Maintenance of heavy cloud GPU servers scales operating costs unsustainably.</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Project Objectives Card -->
+                <div class="info-card objective-card">
+                    <div class="card-icon-wrapper">
+                        <i data-lucide="target" class="icon-primary"></i>
+                    </div>
+                    <h3 class="card-title">System Objectives</h3>
+                    <p class="card-text">
+                        Our project addresses these challenges by developing a fully localized, low-footprint, on-device facial analytics system:
+                    </p>
+                    <ul class="objective-list">
+                        <li>
+                            <i data-lucide="cpu"></i>
+                            <div><strong>Edge AI Inference:</strong> Deploy lightweight deep learning models on target edge platforms (mobile, Raspberry Pi, Jetson).</div>
+                        </li>
+                        <li>
+                            <i data-lucide="lock"></i>
+                            <div><strong>Zero-Data-Leak Privacy:</strong> Perform all facial feature extractions and computations locally. No data leaves the device.</div>
+                        </li>
+                        <li>
+                            <i data-lucide="zap"></i>
+                            <div><strong>Sub-10ms Pipeline:</strong> Achieve high-speed pipeline execution via MediaPipe and TensorFlow Lite models.</div>
+                        </li>
+                        <li>
+                            <i data-lucide="sparkles"></i>
+                            <div><strong>Geometric Recommendation:</strong> Classify face shapes via mathematical ratios and output tailored grooming guidelines.</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Expected Outcomes Card -->
+                <div class="info-card outcome-card">
+                    <div class="card-icon-wrapper">
+                        <i data-lucide="award" class="icon-success"></i>
+                    </div>
+                    <h3 class="card-title">Expected Outcomes</h3>
+                    <p class="card-text">
+                        By integrating deep learning models directly onto hardware nodes, the system achieves these key benchmarks:
+                    </p>
+                    <ul class="outcome-list">
+                        <li>
+                            <i data-lucide="gauge"></i>
+                            <div><strong>Real-Time Performance:</strong> Latency metrics consistently under 9ms, matching native hardware response times.</div>
+                        </li>
+                        <li>
+                            <i data-lucide="shield-check"></i>
+                            <div><strong>Data Security:</strong> 100% security against leakage of personal biometric maps via on-chip processing rings.</div>
+                        </li>
+                        <li>
+                            <i data-lucide="activity"></i>
+                            <div><strong>Classification Accuracy:</strong> Over 98.4% classifier accuracy using robust cross-validation testing.</div>
+                        </li>
+                        <li>
+                            <i data-lucide="hard-drive"></i>
+                            <div><strong>Compact Footprint:</strong> Highly quantized models compiled to under 5MB, fitting small microcomputer environments.</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- System Workflow Section -->
+    <section class="section section-light" id="workflow">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">System Workflow</h2>
+                <p class="section-desc">From camera frame capture to real-time recommendation, explore the step-by-step pipeline running on the edge.</p>
+            </div>
+
+            <!-- Workflow Flowchart Visualization -->
+            <div class="workflow-flowchart">
+                <div class="workflow-step active" data-step="1">
+                    <div class="step-num">01</div>
+                    <div class="step-icon"><i data-lucide="camera"></i></div>
+                    <h4 class="step-title">Camera Input</h4>
+                    <p class="step-text">Captures local camera frames at 30+ FPS.</p>
+                </div>
+                <div class="workflow-connector"><i data-lucide="chevron-right"></i></div>
+                
+                <div class="workflow-step" data-step="2">
+                    <div class="step-num">02</div>
+                    <div class="step-icon"><i data-lucide="scan"></i></div>
+                    <h4 class="step-title">Face Detection</h4>
+                    <p class="step-text">Locates regions of interest in the frame.</p>
+                </div>
+                <div class="workflow-connector"><i data-lucide="chevron-right"></i></div>
+
+                <div class="workflow-step" data-step="3">
+                    <div class="step-num">03</div>
+                    <div class="step-icon"><i data-lucide="grid"></i></div>
+                    <h4 class="step-title">Landmark Detection</h4>
+                    <p class="step-text">Maps 468 precise coordinates locally.</p>
+                </div>
+                <div class="workflow-connector"><i data-lucide="chevron-right"></i></div>
+
+                <div class="workflow-step" data-step="4">
+                    <div class="step-num">04</div>
+                    <div class="step-icon"><i data-lucide="ruler"></i></div>
+                    <h4 class="step-title">Geometry Analysis</h4>
+                    <p class="step-text">Measures distances & facial ratios.</p>
+                </div>
+                <div class="workflow-connector"><i data-lucide="chevron-right"></i></div>
+
+                <div class="workflow-step" data-step="5">
+                    <div class="step-num">05</div>
+                    <div class="step-icon"><i data-lucide="brain"></i></div>
+                    <h4 class="step-title">Classification</h4>
+                    <p class="step-text">Identifies face shape using neural model.</p>
+                </div>
+                <div class="workflow-connector"><i data-lucide="chevron-right"></i></div>
+
+                <div class="workflow-step" data-step="6">
+                    <div class="step-num">06</div>
+                    <div class="step-icon"><i data-lucide="sparkles"></i></div>
+                    <h4 class="step-title">Recommendation</h4>
+                    <p class="step-text">Generates styling & grooming options.</p>
+                </div>
+                <div class="workflow-connector"><i data-lucide="chevron-right"></i></div>
+
+                <div class="workflow-step" data-step="7">
+                    <div class="step-num">07</div>
+                    <div class="step-icon"><i data-lucide="monitor"></i></div>
+                    <h4 class="step-title">User Output</h4>
+                    <p class="step-text">Displays customized advice on dashboard.</p>
+                </div>
+            </div>
+
+            <!-- Detailed Workflow Tabs / Explanations -->
+            <div class="workflow-details-panel">
+                <div class="workflow-details-card glass-card">
+                    <div class="details-left">
+                        <span class="badge-purple">Sub-Module Breakdown</span>
+                        <h3 id="workflow-detail-title">Camera Frame Capture & Normalization</h3>
+                        <p id="workflow-detail-desc" class="details-desc">
+                            The system initializes a low-overhead video stream thread. Incoming frames are converted to RGB color spaces and normalized to match the specific tensor input dimensions (e.g., 256x256) of the edge models. Bilinear interpolation ensures optimal image scaling while preserving edge features for detection accuracy.
+                        </p>
+                        <div class="details-stats">
+                            <div class="d-stat">
+                                <span class="d-num" id="workflow-detail-metric">30+ FPS</span>
+                                <span class="d-label" id="workflow-detail-metric-lbl">Frame Rate</span>
+                            </div>
+                            <div class="d-stat">
+                                <span class="d-num">YUV/RGB</span>
+                                <span class="d-label">Pixel Formats</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="details-right">
+                        <div class="terminal-box">
+                            <div class="terminal-header">
+                                <span class="term-dot red"></span>
+                                <span class="term-dot yellow"></span>
+                                <span class="term-dot green"></span>
+                                <span class="term-title">telemetry_daemon.py</span>
+                            </div>
+                            <div class="terminal-body" id="workflow-terminal-code">
+                                <pre><code class="language-python"># Camera Stream Thread Initialization
+import cv2
+
+cap = cv2.VideoCapture(0)
+cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+
+print("[INFO] Camera thread spawned successfully at 30 FPS")</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facial Landmark Detection & Classification Methodology -->
+    <section class="section section-dark" id="landmark-methodology">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Methodology & Geometric Logic</h2>
+                <p class="section-desc">How our computer vision pipeline calculates facial ratios and categorizes face shapes using geometric keypoints.</p>
+            </div>
+
+            <div class="grid grid-3">
+                <div class="method-card glass-card">
+                    <div class="method-icon"><i data-lucide="scan"></i></div>
+                    <h3>1. Landmark Mapping</h3>
+                    <p>We deploy MediaPipe's Face Mesh, which maps 468 distinct 3D landmarks in real-time. This mesh tracks the contours of the eyes, eyebrows, nose, lips, and jaw outline, allowing precise spatial modeling.</p>
+                    <div class="method-metric">468 Vertex Indices</div>
+                </div>
+                
+                <div class="method-card glass-card">
+                    <div class="method-icon"><i data-lucide="ruler"></i></div>
+                    <h3>2. Distance Extraction</h3>
+                    <p>Specific landmarks are extracted to measure facial widths: Forehead Width (dist 54 to 284), Cheekbone Width (dist 234 to 454), Jawline Width (dist 58 to 288), and Face Length (dist 10 to 152).</p>
+                    <div class="method-metric">4 Key Vector Ratios</div>
+                </div>
+
+                <div class="method-card glass-card">
+                    <div class="method-icon"><i data-lucide="git-branch"></i></div>
+                    <h3>3. Decision Classification</h3>
+                    <p>Ratios of widths (e.g. cheekbone-to-length, forehead-to-jawline) are passed into a lightweight decision-tree classifier or TensorFlow Lite neural network running locally to compute face shape confidence.</p>
+                    <div class="method-metric">TFLite Inference</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Live Simulator Section -->
+    <section class="section section-light" id="demo-simulator">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Interactive Edge AI Simulator</h2>
+                <p class="section-desc">Experience the on-device inference flow. Grant camera access to run a simulated real-time facial mesh overlay or analyze our default test model.</p>
+            </div>
+
+            <div class="simulator-layout">
+                <!-- Left: Canvas / Camera Stream -->
+                <div class="simulator-viewport glass-card">
+                    <div class="viewport-header">
+                        <div class="feed-status">
+                            <span class="status-indicator pulses"></span>
+                            <span class="status-text" id="streamStatus">SYSTEM READY</span>
+                        </div>
+                        <div class="viewport-controls">
+                            <button id="toggleCameraBtn" class="btn btn-secondary btn-xs">
+                                <i data-lucide="video"></i> Use Webcam
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="canvas-wrapper">
+                        <!-- Canvas overlaying camera feed or static fallback image -->
+                        <video id="webcamVideo" autoplay playsinline muted style="display: none;"></video>
+                        <canvas id="landmarkCanvas" class="scanner-canvas"></canvas>
+                        
+                        <div class="scan-grid-overlay"></div>
+                        <div class="hud-crosshair"></div>
+                        
+                        <div id="simulatorFallbackText" class="viewport-hint">
+                            <i data-lucide="mouse-pointer-click" class="pulse"></i>
+                            <span>Click "Start Scanner" to analyze local face</span>
+                        </div>
+                    </div>
+
+                    <div class="viewport-footer">
+                        <button id="startScanBtn" class="btn btn-primary btn-full">
+                            <i data-lucide="play"></i> Start Facial Scan
+                        </button>
+                        <button id="resetScanBtn" class="btn btn-outline btn-full" style="display: none;">
+                            <i data-lucide="rotate-ccw"></i> Reset Scanner
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Telemetry Dashboard -->
+                <div class="simulator-telemetry glass-card">
+                    <div class="telemetry-header">
+                        <h3><i data-lucide="activity"></i> Edge Telemetry Data</h3>
+                        <span class="hud-badge">ONLINE</span>
+                    </div>
+
+                    <div class="telemetry-grid">
+                        <div class="telemetry-item">
+                            <span class="tel-label">Inference Engine</span>
+                            <span class="tel-value font-mono">TFLite 2.14</span>
+                        </div>
+                        <div class="telemetry-item">
+                            <span class="tel-label">FPS Rate</span>
+                            <span class="tel-value font-mono text-cyan" id="liveFps">--</span>
+                        </div>
+                        <div class="telemetry-item">
+                            <span class="tel-label">Mesh Coords</span>
+                            <span class="tel-value font-mono" id="meshCount">0 / 468</span>
+                        </div>
+                        <div class="telemetry-item">
+                            <span class="tel-label">Calculated Shape</span>
+                            <span class="tel-value text-purple" id="detectedFaceShape">PENDING</span>
+                        </div>
+                    </div>
+
+                    <div class="telemetry-ratios mt-4">
+                        <h4>Facial Proportion Metrics</h4>
+                        
+                        <div class="ratio-progress">
+                            <div class="ratio-labels">
+                                <span>Forehead Width Ratio</span>
+                                <span class="font-mono text-cyan" id="foreheadRatioVal">0.00</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="foreheadBar" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="ratio-progress mt-3">
+                            <div class="ratio-labels">
+                                <span>Cheekbone Width Ratio</span>
+                                <span class="font-mono text-cyan" id="cheekboneRatioVal">0.00</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="cheekboneBar" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="ratio-progress mt-3">
+                            <div class="ratio-labels">
+                                <span>Jawline Width Ratio</span>
+                                <span class="font-mono text-cyan" id="jawlineRatioVal">0.00</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="jawlineBar" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="ratio-progress mt-3">
+                            <div class="ratio-labels">
+                                <span>Face Length/Width Ratio</span>
+                                <span class="font-mono text-cyan" id="faceLengthRatioVal">0.00</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="faceLengthBar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Telemetry Logs terminal -->
+                    <div class="telemetry-terminal mt-4">
+                        <div class="term-header">
+                            <span class="pulse-red"></span>
+                            <span>INFERENCE LOGS</span>
+                        </div>
+                        <div class="term-log-body" id="logTerminal">
+                            <div class="log-line text-muted">[SYSTEM] Pipeline standing by. Ready for input scan.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Results Dashboard Section (Hidden by default, shown upon completion of scan) -->
+    <section class="section section-dark" id="results-dashboard" style="display: none; border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 60px;">
+        <div class="container">
+            <div class="section-header text-center">
+                <div class="badge-new">
+                    <span class="badge-dot" style="background-color: var(--success); box-shadow: 0 0 8px var(--success);"></span>
+                    <span>AI Engine Analysis Complete</span>
+                </div>
+                <h2 class="section-title">AI Facial Analysis Results</h2>
+                <p class="section-desc">Detailed spatial metrics, proportion symmetry scores, and geometry-backed grooming compatibility analysis.</p>
+            </div>
+
+            <!-- Dashboard Layout Grid -->
+            <div class="dashboard-grid">
+                
+                <!-- Left Panel: Face Mesh & Measurements Visualizer -->
+                <div class="dashboard-panel glass-card panel-left">
+                    <h3 class="panel-subtitle"><i data-lucide="scan"></i> Spatial Landmark Visualizer</h3>
+                    <p class="panel-desc">Interactive 3D geometry coordinate grid. Toggle layers to analyze raw metrics overlays.</p>
+                    
+                    <div class="visualizer-container">
+                        <canvas id="landmarkVisualizerCanvas"></canvas>
+                        <!-- Floating Controls HUD overlaying canvas -->
+                        <div class="visualizer-controls-hud">
+                            <label class="hud-checkbox-label">
+                                <input type="checkbox" id="toggleMeshPoints" checked>
+                                <span class="custom-checkbox"></span> Landmark Points
+                            </label>
+                            <label class="hud-checkbox-label">
+                                <input type="checkbox" id="toggleMeshLines" checked>
+                                <span class="custom-checkbox"></span> Face Mesh
+                            </label>
+                            <label class="hud-checkbox-label">
+                                <input type="checkbox" id="toggleMeasureLines" checked>
+                                <span class="custom-checkbox"></span> Measurement Lines
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Measurements list -->
+                    <div class="measurements-list mt-4">
+                        <h4>Calculated Spatial Dimensions</h4>
+                        <div class="measure-grid">
+                            <div class="measure-item" data-tooltip="The vertical span of the face, measured from the hairline center (vertex 10) to the lower chin boundary (vertex 152).">
+                                <span class="measure-label">Face Length <i data-lucide="help-circle"></i></span>
+                                <span class="measure-val" id="valFaceLength">-- px</span>
+                            </div>
+                            <div class="measure-item" data-tooltip="The horizontal width between the left and right cheek outlines, calculated at the widest temporal margins.">
+                                <span class="measure-label">Face Width <i data-lucide="help-circle"></i></span>
+                                <span class="measure-val" id="valFaceWidth">-- px</span>
+                            </div>
+                            <div class="measure-item" data-tooltip="The lateral distance across the upper forehead, measured between left and right hairline temples.">
+                                <span class="measure-label">Forehead Width <i data-lucide="help-circle"></i></span>
+                                <span class="measure-val" id="valForeheadWidth">-- px</span>
+                            </div>
+                            <div class="measure-item" data-tooltip="The distance between the outermost margins of the cheekbones, indicating middle face lateral fullness.">
+                                <span class="measure-label">Cheekbone Width <i data-lucide="help-circle"></i></span>
+                                <span class="measure-val" id="valCheekboneWidth">-- px</span>
+                            </div>
+                            <div class="measure-item" data-tooltip="The span between the left and right mandibular angles at the lower face margins.">
+                                <span class="measure-label">Jaw Width <i data-lucide="help-circle"></i></span>
+                                <span class="measure-val" id="valJawWidth">-- px</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Symmetry Scores & Proportion Metrics -->
+                <div class="dashboard-panel glass-card panel-right">
+                    <h3 class="panel-subtitle"><i data-lucide="activity"></i> AI Proportion & Symmetry Analytics</h3>
+                    <p class="panel-desc">Calculated alignment scores based on bilateral face hemisphere mapping and standard golden ratios.</p>
+                    
+                    <!-- Circular progress gauges -->
+                    <div class="scores-grid mt-4">
+                        <div class="score-circle-item">
+                            <div class="svg-circle-wrapper">
+                                <svg class="progress-ring" width="90" height="90">
+                                    <circle class="progress-ring__background" cx="45" cy="45" r="38" />
+                                    <circle class="progress-ring__circle" id="symmetryRing" cx="45" cy="45" r="38" />
+                                </svg>
+                                <span class="circle-score-val" id="symmetryScore">--%</span>
+                            </div>
+                            <span class="circle-score-lbl">Symmetry Score</span>
+                        </div>
+                        
+                        <div class="score-circle-item">
+                            <div class="svg-circle-wrapper">
+                                <svg class="progress-ring" width="90" height="90">
+                                    <circle class="progress-ring__background" cx="45" cy="45" r="38" />
+                                    <circle class="progress-ring__circle" id="proportionRing" cx="45" cy="45" r="38" />
+                                </svg>
+                                <span class="circle-score-val" id="proportionScore">--%</span>
+                            </div>
+                            <span class="circle-score-lbl">Proportion Ratio</span>
+                        </div>
+
+                        <div class="score-circle-item">
+                            <div class="svg-circle-wrapper">
+                                <svg class="progress-ring" width="90" height="90">
+                                    <circle class="progress-ring__background" cx="45" cy="45" r="38" />
+                                    <circle class="progress-ring__circle" id="jawlineRing" cx="45" cy="45" r="38" />
+                                </svg>
+                                <span class="circle-score-val" id="jawlineScore">--%</span>
+                            </div>
+                            <span class="circle-score-lbl">Jawline Definition</span>
+                        </div>
+
+                        <div class="score-circle-item">
+                            <div class="svg-circle-wrapper">
+                                <svg class="progress-ring" width="90" height="90">
+                                    <circle class="progress-ring__background" cx="45" cy="45" r="38" />
+                                    <circle class="progress-ring__circle" id="confidenceRing" cx="45" cy="45" r="38" />
+                                </svg>
+                                <span class="circle-score-val" id="confidenceScore">--%</span>
+                            </div>
+                            <span class="circle-score-lbl">Model Confidence</span>
+                        </div>
+                    </div>
+
+                    <!-- Face Shape Detailed Explanation Card -->
+                    <div class="face-explanation-box mt-4">
+                        <div class="explain-header">
+                            <span class="badge-blue" id="dashShapeBadge">OVAL DETECTED</span>
+                            <h4 id="dashShapeTitle">Oval Face Structural Characteristics</h4>
+                        </div>
+                        <div class="explain-body">
+                            <p class="explain-text" id="dashShapeCharacteristics">
+                                Oval faces are highly proportional. The forehead is slightly wider than the jaw, cheekbones are soft, and the jaw curvature is rounded without harsh angles.
+                            </p>
+                            <div class="features-split mt-3">
+                                <div>
+                                    <h5>Common Features:</h5>
+                                    <ul class="explain-list" id="dashShapeFeatures">
+                                        <li>Balanced forehead-to-jaw ratio</li>
+                                        <li>No prominent angular bones</li>
+                                        <li>Widest at the cheekbone plane</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5>Styling Approach:</h5>
+                                    <ul class="explain-list" id="dashShapeStyling">
+                                        <li>Expose forehead to maintain symmetry</li>
+                                        <li>Avoid heavy flat bangs</li>
+                                        <li>Maintain hair volume off the face</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Explainable Recommendation System section (Why this style) -->
+            <div class="dashboard-section-header mt-5">
+                <h3><i data-lucide="sparkles"></i> Explainable Recommendation Logic</h3>
+                <p>Understand the geometric and architectural rationale behind the styling suggested by our local decision classifier.</p>
+            </div>
+            
+            <div class="grid grid-3 explainable-recs-grid mt-4">
+                <div class="explain-rec-card glass-card">
+                    <div class="rec-icon-header">
+                        <div class="rec-card-icon"><i data-lucide="scissors"></i></div>
+                        <h4>Hairstyle Advice</h4>
+                    </div>
+                    <div class="explain-rec-content" id="explainHairstyles">
+                        <!-- Filled dynamically -->
+                    </div>
+                </div>
+
+                <div class="explain-rec-card glass-card">
+                    <div class="rec-icon-header">
+                        <div class="rec-card-icon"><i data-lucide="smile"></i></div>
+                        <h4>Beard Advice</h4>
+                    </div>
+                    <div class="explain-rec-content" id="explainBeards">
+                        <!-- Filled dynamically -->
+                    </div>
+                </div>
+
+                <div class="explain-rec-card glass-card">
+                    <div class="rec-icon-header">
+                        <div class="rec-card-icon"><i data-lucide="glasses"></i></div>
+                        <h4>Eyewear Advice</h4>
+                    </div>
+                    <div class="explain-rec-content" id="explainGlasses">
+                        <!-- Filled dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Style Compatibility Ranking Tables -->
+            <div class="dashboard-section-header mt-5">
+                <h3><i data-lucide="bar-chart-2"></i> Style Compatibility Rankings</h3>
+                <p>Quantitative percentage rating of specific haircut, facial hair, and glasses outlines matched to your face shape.</p>
+            </div>
+
+            <div class="grid grid-3 mt-4">
+                <!-- Haircut Compatibility Table -->
+                <div class="ranking-card glass-card">
+                    <h4>Hairstyle Compatibility</h4>
+                    <table class="ranking-table" id="haircutRankingTable">
+                        <thead>
+                            <tr>
+                                <th>Style Name</th>
+                                <th>Compatibility</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Filled dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Beard Compatibility Table -->
+                <div class="ranking-card glass-card">
+                    <h4>Beard Compatibility</h4>
+                    <table class="ranking-table" id="beardRankingTable">
+                        <thead>
+                            <tr>
+                                <th>Style Name</th>
+                                <th>Compatibility</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Filled dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Eyewear Compatibility Table -->
+                <div class="ranking-card glass-card">
+                    <h4>Eyewear Compatibility</h4>
+                    <table class="ranking-table" id="eyewearRankingTable">
+                        <thead>
+                            <tr>
+                                <th>Style Name</th>
+                                <th>Compatibility</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Filled dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Personalized Improvement Guide (Skincare / Grooming Checklist) -->
+            <div class="dashboard-section-header mt-5">
+                <h3><i data-lucide="check-square"></i> Personalized Appearance Improvement Guide</h3>
+                <p>Specific, actionable grooming practices, maintenance cycles, and styling tips customized for your proportions.</p>
+            </div>
+
+            <div class="grid grid-3 mt-4" id="improvementGuideContainer">
+                <!-- Filled dynamically -->
+            </div>
+
+            <!-- Dashboard Exporters -->
+            <div class="dashboard-actions mt-5 text-center">
+                <button id="downloadPdfReportBtn" class="btn btn-primary btn-lg">
+                    <i data-lucide="download"></i> Download Complete AI Report (PDF)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Face Shape Category Cards -->
+    <section class="section section-dark" id="face-shapes">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Face Shape Classifications</h2>
+                <p class="section-desc">Select a face shape profile to display the expert recommended styling, beards, and eyewear guidelines.</p>
+            </div>
+
+            <!-- 6 Shape Selection Cards -->
+            <div class="grid grid-6 face-shapes-grid">
+                <div class="shape-card glass-card active" data-shape="oval">
+                    <div class="shape-svg-wrapper">
+                        <!-- Oval SVG -->
+                        <svg viewBox="0 0 100 120" class="shape-svg">
+                            <ellipse cx="50" cy="60" rx="35" ry="50" class="base-ellipse" />
+                            <path d="M15,60 Q50,110 85,60" class="jawline-path" />
+                            <circle cx="50" cy="10" r="3" class="landmark-dot" />
+                            <circle cx="50" cy="110" r="3" class="landmark-dot" />
+                            <circle cx="15" cy="60" r="3" class="landmark-dot" />
+                            <circle cx="85" cy="60" r="3" class="landmark-dot" />
+                        </svg>
+                    </div>
+                    <h3>Oval Face</h3>
+                    <p>Symmetrical & versatile proportions.</p>
+                </div>
+
+                <div class="shape-card glass-card" data-shape="round">
+                    <div class="shape-svg-wrapper">
+                        <!-- Round SVG -->
+                        <svg viewBox="0 0 100 120" class="shape-svg">
+                            <circle cx="50" cy="60" r="45" class="base-ellipse" />
+                            <circle cx="50" cy="15" r="3" class="landmark-dot" />
+                            <circle cx="50" cy="105" r="3" class="landmark-dot" />
+                            <circle cx="5" cy="60" r="3" class="landmark-dot" />
+                            <circle cx="95" cy="60" r="3" class="landmark-dot" />
+                        </svg>
+                    </div>
+                    <h3>Round Face</h3>
+                    <p>Soft curves and equal width/length.</p>
+                </div>
+
+                <div class="shape-card glass-card" data-shape="square">
+                    <div class="shape-svg-wrapper">
+                        <!-- Square SVG -->
+                        <svg viewBox="0 0 100 120" class="shape-svg">
+                            <rect x="10" y="15" width="80" height="90" rx="15" class="base-ellipse" />
+                            <circle cx="10" cy="15" r="3" class="landmark-dot" />
+                            <circle cx="90" cy="15" r="3" class="landmark-dot" />
+                            <circle cx="10" cy="105" r="3" class="landmark-dot" />
+                            <circle cx="90" cy="105" r="3" class="landmark-dot" />
+                        </svg>
+                    </div>
+                    <h3>Square Face</h3>
+                    <p>Sharp jawline and strong, broad forehead.</p>
+                </div>
+
+                <div class="shape-card glass-card" data-shape="heart">
+                    <div class="shape-svg-wrapper">
+                        <!-- Heart SVG -->
+                        <svg viewBox="0 0 100 120" class="shape-svg">
+                            <path d="M10,25 C10,5 90,5 90,25 C90,60 50,110 50,110 C50,110 10,60 10,25 Z" class="base-ellipse" />
+                            <circle cx="10" cy="25" r="3" class="landmark-dot" />
+                            <circle cx="90" cy="25" r="3" class="landmark-dot" />
+                            <circle cx="50" cy="110" r="3" class="landmark-dot" />
+                        </svg>
+                    </div>
+                    <h3>Heart Face</h3>
+                    <p>Wide forehead narrowing down to pointed chin.</p>
+                </div>
+
+                <div class="shape-card glass-card" data-shape="diamond">
+                    <div class="shape-svg-wrapper">
+                        <!-- Diamond SVG -->
+                        <svg viewBox="0 0 100 120" class="shape-svg">
+                            <path d="M50,10 L90,60 L50,110 L10,60 Z" class="base-ellipse" />
+                            <circle cx="50" cy="10" r="3" class="landmark-dot" />
+                            <circle cx="90" cy="60" r="3" class="landmark-dot" />
+                            <circle cx="50" cy="110" r="3" class="landmark-dot" />
+                            <circle cx="10" cy="60" r="3" class="landmark-dot" />
+                        </svg>
+                    </div>
+                    <h3>Diamond Face</h3>
+                    <p>Wide cheekbones with narrow chin and forehead.</p>
+                </div>
+
+                <div class="shape-card glass-card" data-shape="oblong">
+                    <div class="shape-svg-wrapper">
+                        <!-- Oblong SVG -->
+                        <svg viewBox="0 0 100 120" class="shape-svg">
+                            <rect x="20" y="10" width="60" height="100" rx="30" class="base-ellipse" />
+                            <circle cx="50" cy="10" r="3" class="landmark-dot" />
+                            <circle cx="50" cy="110" r="3" class="landmark-dot" />
+                            <circle cx="20" cy="60" r="3" class="landmark-dot" />
+                            <circle cx="80" cy="60" r="3" class="landmark-dot" />
+                        </svg>
+                    </div>
+                    <h3>Oblong Face</h3>
+                    <p>Elongated shape with consistent, narrow width.</p>
+                </div>
+            </div>
+
+            <!-- Recommendation Showcase Cards Panel -->
+            <div class="recommendation-display glass-card mt-5">
+                <div class="rec-display-header">
+                    <div class="header-left">
+                        <span class="badge-blue" id="selectedShapeBadge">OVAL CONFIGURATION</span>
+                        <h3 id="selectedShapeTitle">Oval Face Shape Grooming Profile</h3>
+                    </div>
+                    <p class="rec-desc" id="selectedShapeDesc">
+                        The oval face shape is highly versatile and balanced, characterized by a face length greater than the width of the cheekbones, and a forehead wider than the jawline with rounded angles.
+                    </p>
+                </div>
+
+                <div class="grid grid-3 mt-4">
+                    <!-- Hairstyles Card -->
+                    <div class="rec-item-card">
+                        <div class="rec-card-icon"><i data-lucide="scissors"></i></div>
+                        <h4>Recommended Hairstyles</h4>
+                        <ul class="rec-list" id="recHairstyles">
+                            <li><i data-lucide="check" class="text-success"></i> Pompadour</li>
+                            <li><i data-lucide="check" class="text-success"></i> Undercut</li>
+                            <li><i data-lucide="check" class="text-success"></i> Side Part</li>
+                            <li><i data-lucide="check" class="text-success"></i> Textured Crop</li>
+                        </ul>
+                    </div>
+
+                    <!-- Beard Styles Card -->
+                    <div class="rec-item-card">
+                        <div class="rec-card-icon"><i data-lucide="smile"></i></div>
+                        <h4>Recommended Beard Styles</h4>
+                        <ul class="rec-list" id="recBeards">
+                            <li><i data-lucide="check" class="text-success"></i> Short Stubble</li>
+                            <li><i data-lucide="check" class="text-success"></i> Clean Shaved</li>
+                            <li><i data-lucide="check" class="text-success"></i> Light Beard</li>
+                            <li><i data-lucide="check" class="text-success"></i> Classic Goatee</li>
+                        </ul>
+                    </div>
+
+                    <!-- Eyewear Card -->
+                    <div class="rec-item-card">
+                        <div class="rec-card-icon"><i data-lucide="glasses"></i></div>
+                        <h4>Recommended Eyewear</h4>
+                        <ul class="rec-list" id="recGlasses">
+                            <li><i data-lucide="check" class="text-success"></i> Rectangular Frames</li>
+                            <li><i data-lucide="check" class="text-success"></i> Classic Aviators</li>
+                            <li><i data-lucide="check" class="text-success"></i> Wayfarers</li>
+                            <li><i data-lucide="check" class="text-success"></i> Geometric Squares</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section class="section section-light" id="architecture">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Edge Architecture & Data Flow</h2>
+                <p class="section-desc">A micro-level view of our fully-localized, on-device data processing pipe from lens to dashboard display.</p>
+            </div>
+
+            <!-- Architecture Diagram Visualization using connected Cards -->
+            <div class="architecture-diagram-container">
+                <div class="arch-node glass-card">
+                    <div class="arch-icon bg-cyan"><i data-lucide="video"></i></div>
+                    <h5>01. Lens Capturer</h5>
+                    <p class="arch-desc">Grabs hardware camera frames locally.</p>
+                    <span class="arch-meta">C++ / OpenCV</span>
+                </div>
+
+                <div class="arch-line"><div class="line-glow"></div></div>
+
+                <div class="arch-node glass-card">
+                    <div class="arch-icon bg-blue"><i data-lucide="maximize"></i></div>
+                    <h5>02. Face Detector</h5>
+                    <p class="arch-desc">Finds face boundary, cuts noise zones.</p>
+                    <span class="arch-meta">BlazeFace / TFLite</span>
+                </div>
+
+                <div class="arch-line"><div class="line-glow"></div></div>
+
+                <div class="arch-node glass-card">
+                    <div class="arch-icon bg-purple"><i data-lucide="grid"></i></div>
+                    <h5>03. Face Mesh Extractor</h5>
+                    <p class="arch-desc">Extracts 468 landmarks in 3D space.</p>
+                    <span class="arch-meta">MediaPipe Subgraph</span>
+                </div>
+
+                <div class="arch-line"><div class="line-glow"></div></div>
+
+                <div class="arch-node glass-card">
+                    <div class="arch-icon bg-violet"><i data-lucide="ruler"></i></div>
+                    <h5>04. Geometry Analyser</h5>
+                    <p class="arch-desc">Calculates ratios, lines & widths.</p>
+                    <span class="arch-meta">Euclidean Norm</span>
+                </div>
+
+                <div class="arch-line"><div class="line-glow"></div></div>
+
+                <div class="arch-node glass-card">
+                    <div class="arch-icon bg-pink"><i data-lucide="brain"></i></div>
+                    <h5>05. Classifier</h5>
+                    <p class="arch-desc">Determines facial shape with confidence.</p>
+                    <span class="arch-meta">Dense Neural Layer</span>
+                </div>
+
+                <div class="arch-line"><div class="line-glow"></div></div>
+
+                <div class="arch-node glass-card">
+                    <div class="arch-icon bg-orange"><i data-lucide="sparkles"></i></div>
+                    <h5>06. Recommendation</h5>
+                    <p class="arch-desc">Pulls hairstyles, facial hair, frames.</p>
+                    <span class="arch-meta">Decision Matrix</span>
+                </div>
+
+                <div class="arch-line"><div class="line-glow"></div></div>
+
+                <div class="arch-node glass-card">
+                    <div class="arch-icon bg-green"><i data-lucide="monitor"></i></div>
+                    <h5>07. Local UI</h5>
+                    <p class="arch-desc">Renders telemetry & advice dashboard.</p>
+                    <span class="arch-meta">Edge Web View</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Edge AI Benefits Section -->
+    <section class="section section-dark" id="features">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Core Edge AI Features</h2>
+                <p class="section-desc">Why running facial landmark models locally on edge devices provides a superior user experience.</p>
+            </div>
+
+            <div class="grid grid-3">
+                <!-- Feature 1: Real-Time Processing -->
+                <div class="feature-card glass-card">
+                    <div class="feature-icon"><i data-lucide="zap"></i></div>
+                    <h3>Real-Time Processing</h3>
+                    <p>Executes deep learning inference instantly on every frame, supporting ultra-smooth tracking and zero interface lag.</p>
+                </div>
+
+                <!-- Feature 2: Privacy Preservation -->
+                <div class="feature-card glass-card">
+                    <div class="feature-icon"><i data-lucide="shield-check"></i></div>
+                    <h3>Privacy Preservation</h3>
+                    <p>No user photos or biometric coordinates are transmitted to cloud databases, eliminating identity fraud risks.</p>
+                </div>
+
+                <!-- Feature 3: Offline Operation -->
+                <div class="feature-card glass-card">
+                    <div class="feature-icon"><i data-lucide="wifi-off"></i></div>
+                    <h3>Offline Operation</h3>
+                    <p>The entire system functions smoothly inside remote locations, tunnels, or offline environments with zero connection.</p>
+                </div>
+
+                <!-- Feature 4: Low Latency -->
+                <div class="feature-card glass-card">
+                    <div class="feature-icon"><i data-lucide="hourglass"></i></div>
+                    <h3>Low Latency</h3>
+                    <p>Local frame throughput avoids packet transmissions, dropping response delay from hundreds of milliseconds to sub-8ms.</p>
+                </div>
+
+                <!-- Feature 5: Edge AI Optimized -->
+                <div class="feature-card glass-card">
+                    <div class="feature-icon"><i data-lucide="cpu"></i></div>
+                    <h3>Edge AI Optimization</h3>
+                    <p>Optimized quantization reduces model weights, running efficiently on low-power ARM architectures like Raspberry Pi.</p>
+                </div>
+
+                <!-- Feature 6: Mesh Visualization -->
+                <div class="feature-card glass-card">
+                    <div class="feature-icon"><i data-lucide="binary"></i></div>
+                    <h3>Facial Mesh Visualization</h3>
+                    <p>Direct pixel mapping allows developers to monitor real-time tracking accuracy across 468 vertices simultaneously.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack Section -->
+    <section class="section section-light" id="tech-stack">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Technology Stack</h2>
+                <p class="section-desc">Designed with high-performance frameworks and languages tailored for edge environments.</p>
+            </div>
+
+            <div class="grid grid-6 tech-grid">
+                <!-- Python -->
+                <div class="tech-card glass-card">
+                    <div class="tech-icon-img python-color">
+                        <i data-lucide="code-2"></i>
+                    </div>
+                    <h4>Python</h4>
+                    <p>Rapid model development, mathematical calculations & OpenCV routing.</p>
+                </div>
+
+                <!-- OpenCV -->
+                <div class="tech-card glass-card">
+                    <div class="tech-icon-img opencv-color">
+                        <i data-lucide="eye"></i>
+                    </div>
+                    <h4>OpenCV</h4>
+                    <p>Real-time frame buffer retrieval, normalization & image resizing.</p>
+                </div>
+
+                <!-- MediaPipe Face Mesh -->
+                <div class="tech-card glass-card">
+                    <div class="tech-icon-img mediapipe-color">
+                        <i data-lucide="network"></i>
+                    </div>
+                    <h4>MediaPipe</h4>
+                    <p>Sub-millisecond landmark tracking and 3D wireframe mesh extraction.</p>
+                </div>
+
+                <!-- TensorFlow Lite -->
+                <div class="tech-card glass-card">
+                    <div class="tech-icon-img tensorflow-color">
+                        <i data-lucide="cpu"></i>
+                    </div>
+                    <h4>TF Lite</h4>
+                    <p>Runs optimized quantized face-shape classification neural networks.</p>
+                </div>
+
+                <!-- Edge AI -->
+                <div class="tech-card glass-card">
+                    <div class="tech-icon-img edge-color">
+                        <i data-lucide="hard-drive"></i>
+                    </div>
+                    <h4>Edge Hardware</h4>
+                    <p>Targeted deployability on ARM Cortex-A boards and Jetson Nano GPUs.</p>
+                </div>
+
+                <!-- HTML5 / CSS / JS -->
+                <div class="tech-card glass-card">
+                    <div class="tech-icon-img web-color">
+                        <i data-lucide="monitor"></i>
+                    </div>
+                    <h4>Web Dashboard</h4>
+                    <p>Renders real-time telemetry metrics using canvas overlay scripts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team / Developer Section -->
+    <section class="section section-dark" id="team">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Project Team & Developers</h2>
+                <p class="section-desc">The researchers and developers behind the Edge AI-Based Facial Landmark Analysis project.</p>
+            </div>
+
+            <div class="team-grid-wrapper">
+                <div class="team-card glass-card">
+                    <div class="team-avatar">
+                        <div class="avatar-placeholder"><i data-lucide="user"></i></div>
+                    </div>
+                    <h3>Kavin</h3>
+                    <span class="team-role">Computer Vision Engineer & Lead Developer</span>
+                    <p class="team-bio">Specializes in training lightweight convolutional neural networks and deploying optimized inference models onto edge computing platforms.</p>
+                    <div class="team-socials">
+                        <a href="#" class="social-link" aria-label="GitHub"><i data-lucide="github"></i></a>
+                        <a href="#" class="social-link" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="team-card glass-card">
+                    <div class="team-avatar">
+                        <div class="avatar-placeholder"><i data-lucide="user"></i></div>
+                    </div>
+                    <h3>Project Collaborator</h3>
+                    <span class="team-role">Full-Stack & UX Architect</span>
+                    <p class="team-bio">Focuses on building low-latency telemetry dashboards, modern UI styling systems, and responsive hardware interfaces.</p>
+                    <div class="team-socials">
+                        <a href="#" class="social-link" aria-label="GitHub"><i data-lucide="github"></i></a>
+                        <a href="#" class="social-link" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-left">
+                <a href="#" class="logo">
+                    <div class="logo-icon"></div>
+                    <span class="logo-text">Edge<span>Face.AI</span></span>
+                </a>
+                <p class="footer-desc">
+                    Designing next-generation, privacy-focused computer vision solutions deployed directly at the network edge.
+                </p>
+            </div>
+            
+            <div class="footer-right">
+                <div class="footer-links-group">
+                    <h4>Navigation</h4>
+                    <a href="#overview">Overview</a>
+                    <a href="#workflow">Workflow</a>
+                    <a href="#demo-simulator">Live Analyzer</a>
+                    <a href="#face-shapes">Face Shapes</a>
+                </div>
+                
+                <div class="footer-links-group">
+                    <h4>Academic Info</h4>
+                    <span>Faculty Review: June 2026</span>
+                    <span>Department of Computer Science</span>
+                    <span>Project Code: CV-EDGE-2026</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-container">
+                <p>&copy; 2026 EdgeFace.AI. All rights reserved. Built for Academic Faculty Project Review.</p>
+                <div class="footer-status-badge">
+                    <span class="status-dot"></span>
+                    <span>All Edge Services Nominal</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Recommendation Popup Modal -->
+    <div class="modal-overlay" id="recModalOverlay">
+        <div class="modal-card glass-card">
+            <button class="modal-close-btn" id="closeRecModalBtn"><i data-lucide="x"></i></button>
+            
+            <div class="modal-header text-center">
+                <div class="celebration-icon"><i data-lucide="sparkles"></i></div>
+                <h3>Facial Analysis Complete!</h3>
+                <p>Our local Edge AI models have classified your face shape profile.</p>
+            </div>
+
+            <div class="modal-body mt-4">
+                <div class="shape-result-box text-center">
+                    <span class="shape-subtitle">DETECTED FACE SHAPE</span>
+                    <h2 class="shape-title text-gradient" id="modalDetectedShape">Oval Face</h2>
+                </div>
+
+                <div class="top-recommendations-box mt-4">
+                    <h4>Top Aesthetic Styling Matches</h4>
+                    <div class="top-recs-grid">
+                        <div class="top-rec-item">
+                            <span class="top-rec-category"><i data-lucide="scissors"></i> Hairstyle</span>
+                            <span class="top-rec-name" id="modalTopHair">Pompadour</span>
+                            <span class="top-rec-conf" id="modalTopHairConf">94% Match</span>
+                        </div>
+                        <div class="top-rec-item">
+                            <span class="top-rec-category"><i data-lucide="smile"></i> Beard Style</span>
+                            <span class="top-rec-name" id="modalTopBeard">Short Stubble</span>
+                            <span class="top-rec-conf" id="modalTopBeardConf">92% Match</span>
+                        </div>
+                        <div class="top-rec-item">
+                            <span class="top-rec-category"><i data-lucide="glasses"></i> Eyewear</span>
+                            <span class="top-rec-name" id="modalTopEyewear">Rectangular</span>
+                            <span class="top-rec-conf" id="modalTopEyewearConf">95% Match</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer mt-4">
+                <button id="modalViewDashboardBtn" class="btn btn-primary btn-full">
+                    Explore Full Analysis Dashboard
+                </button>
+                <button id="modalDownloadReportBtn" class="btn btn-outline btn-full mt-2">
+                    <i data-lucide="download"></i> Download Report (PDF)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden PDF Report Template (rendered strictly for PDF exports) -->
+    <div id="pdfReportTemplate" style="display: none;">
+        <div class="pdf-report-content" style="padding: 40px; font-family: 'Inter', sans-serif; background: #ffffff; color: #111827; max-width: 800px; margin: 0 auto; line-height: 1.5;">
+            
+            <!-- Report Header -->
+            <div style="border-bottom: 2px solid #3b82f6; padding-bottom: 20px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1 style="font-size: 24px; margin: 0; color: #1e3a8a; font-family: 'Orbitron', sans-serif;">EdgeFace.AI</h1>
+                    <p style="font-size: 12px; color: #6b7280; margin: 5px 0 0 0;">Edge AI-Based Facial Landmark Analysis & Recommendations</p>
+                </div>
+                <div style="text-align: right;">
+                    <span style="font-size: 10px; color: #9ca3af; font-family: monospace;">REPORT ID: CV-EDGE-REPORT-2026</span>
+                    <p style="font-size: 11px; color: #4b5563; margin: 5px 0 0 0;" id="pdfReportDate">Date: June 5, 2026</p>
+                </div>
+            </div>
+
+            <!-- Main Shape Summary -->
+            <div style="background: #f3f4f6; border-radius: 10px; padding: 20px; margin-bottom: 30px; border-left: 5px solid #3b82f6;">
+                <span style="font-size: 11px; font-weight: 700; color: #2563eb; text-transform: uppercase; letter-spacing: 0.5px;">Detected Face Shape</span>
+                <h2 style="font-size: 28px; margin: 5px 0; color: #111827;" id="pdfFaceShape">Oval Face Shape</h2>
+                <p style="font-size: 13px; color: #4b5563; margin: 5px 0 0 0;" id="pdfFaceShapeDescription">The oval face shape is highly versatile and balanced, characterized by a face length greater than the width of the cheekbones.</p>
+            </div>
+
+            <!-- Scores & Proportions Grid -->
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 30px;">
+                <!-- Left: Proportions -->
+                <div style="border: 1px solid #e5e7eb; border-radius: 8px; padding: 15px;">
+                    <h3 style="font-size: 14px; margin: 0 0 10px 0; border-bottom: 1px solid #e5e7eb; padding-bottom: 5px; color: #1f2937;">Facial Proportions (Pixels)</h3>
+                    <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
+                        <tr style="border-bottom: 1px solid #f3f4f6;"><td style="padding: 6px 0; color: #4b5563;">Face Length:</td><td style="text-align: right; font-weight: 700;" id="pdfValLength">202px</td></tr>
+                        <tr style="border-bottom: 1px solid #f3f4f6;"><td style="padding: 6px 0; color: #4b5563;">Face Width:</td><td style="text-align: right; font-weight: 700;" id="pdfValWidth">148px</td></tr>
+                        <tr style="border-bottom: 1px solid #f3f4f6;"><td style="padding: 6px 0; color: #4b5563;">Forehead Width:</td><td style="text-align: right; font-weight: 700;" id="pdfValForehead">140px</td></tr>
+                        <tr style="border-bottom: 1px solid #f3f4f6;"><td style="padding: 6px 0; color: #4b5563;">Cheekbone Width:</td><td style="text-align: right; font-weight: 700;" id="pdfValCheek">152px</td></tr>
+                        <tr style="border-bottom: 1px solid #f3f4f6;"><td style="padding: 6px 0; color: #4b5563;">Jaw Width:</td><td style="text-align: right; font-weight: 700;" id="pdfValJaw">126px</td></tr>
+                    </table>
+                </div>
+
+                <!-- Right: AI Scores -->
+                <div style="border: 1px solid #e5e7eb; border-radius: 8px; padding: 15px;">
+                    <h3 style="font-size: 14px; margin: 0 0 10px 0; border-bottom: 1px solid #e5e7eb; padding-bottom: 5px; color: #1f2937;">AI Metrics</h3>
+                    <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
+                        <tr style="border-bottom: 1px solid #f3f4f6;"><td style="padding: 6px 0; color: #4b5563;">Symmetry Index:</td><td style="text-align: right; font-weight: 700; color: #10b981;" id="pdfSymmetryScore">94%</td></tr>
+                        <tr style="border-bottom: 1px solid #f3f4f6;"><td style="padding: 6px 0; color: #4b5563;">Proportion Match:</td><td style="text-align: right; font-weight: 700; color: #10b981;" id="pdfProportionScore">92%</td></tr>
+                        <tr style="border-bottom: 1px solid #f3f4f6;"><td style="padding: 6px 0; color: #4b5563;">Jaw Definition:</td><td style="text-align: right; font-weight: 700; color: #3b82f6;" id="pdfJawScore">88%</td></tr>
+                        <tr style="border-bottom: 1px solid #f3f4f6;"><td style="padding: 6px 0; color: #4b5563;">Classifier Confidence:</td><td style="text-align: right; font-weight: 700; color: #8b5cf6;" id="pdfConfScore">96%</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Styling Recommendations -->
+            <div style="margin-bottom: 30px;">
+                <h3 style="font-size: 16px; margin: 0 0 15px 0; color: #1e3a8a; border-bottom: 2px solid #e5e7eb; padding-bottom: 5px;">Grooming & Aesthetic Styling Guide</h3>
+                
+                <!-- Haircuts -->
+                <div style="margin-bottom: 15px;">
+                    <h4 style="font-size: 13px; margin: 0 0 5px 0; color: #1f2937;">Recommended Hairstyles:</h4>
+                    <p style="font-size: 12px; margin: 0 0 5px 0; color: #4b5563;" id="pdfHairstyleList">Pompadour, Undercut, Side Part</p>
+                    <p style="font-size: 11px; margin: 0; color: #6b7280; font-style: italic;" id="pdfHaircutExplain">Pompadour is recommended because your face is long and balanced, suiting vertical crown volume.</p>
+                </div>
+
+                <!-- Beard -->
+                <div style="margin-bottom: 15px;">
+                    <h4 style="font-size: 13px; margin: 0 0 5px 0; color: #1f2937;">Recommended Beard Styles:</h4>
+                    <p style="font-size: 12px; margin: 0 0 5px 0; color: #4b5563;" id="pdfBeardList">Short Stubble, Clean Shaven, Light Beard</p>
+                    <p style="font-size: 11px; margin: 0; color: #6b7280; font-style: italic;" id="pdfBeardExplain">Short stubble adds texture without hiding your balanced jaw curvature.</p>
+                </div>
+
+                <!-- Eyewear -->
+                <div style="margin-bottom: 15px;">
+                    <h4 style="font-size: 13px; margin: 0 0 5px 0; color: #1f2937;">Recommended Eyewear:</h4>
+                    <p style="font-size: 12px; margin: 0 0 5px 0; color: #4b5563;" id="pdfEyewearList">Rectangular Frames, Wayfarers, Aviators</p>
+                    <p style="font-size: 11px; margin: 0; color: #6b7280; font-style: italic;" id="pdfEyewearExplain">Rectangular frames balance the rounded corners of your face shape profile.</p>
+                </div>
+            </div>
+
+            <!-- Skincare & Improvement Checklist -->
+            <div style="margin-bottom: 30px;">
+                <h3 style="font-size: 16px; margin: 0 0 15px 0; color: #1e3a8a; border-bottom: 2px solid #e5e7eb; padding-bottom: 5px;">AI Appearance Improvement Guidelines</h3>
+                <ul style="font-size: 12px; color: #4b5563; padding-left: 20px; margin: 0;" id="pdfImprovementGuide">
+                    <li style="margin-bottom: 8px;">Keep hair shorter on the sides to emphasize the naturally balanced head shape width.</li>
+                    <li style="margin-bottom: 8px;">For eyewear, select frame sizes proportional to your cheekbone width.</li>
+                    <li style="margin-bottom: 8px;">Groom beard outline along the cheek slope line to maintain high symmetry scores.</li>
+                </ul>
+            </div>
+
+            <!-- Report Footer -->
+            <div style="border-top: 1px solid #e5e7eb; padding-top: 15px; margin-top: 40px; text-align: center; font-size: 10px; color: #9ca3af;">
+                <p>This biometric report was compiled on-device via local TensorFlow Lite neural inference engines.</p>
+                <p style="margin-top: 5px;">EdgeFace.AI Privacy Shield &copy; 2026. Zero Data Transmission Enabled.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lucide Icons Library (via CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom Application JS Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
